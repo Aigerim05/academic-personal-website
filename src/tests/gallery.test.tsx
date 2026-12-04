@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { Gallery } from "../components/Gallery";
+import { LanguageProvider } from "../i18n/LanguageContext";
 import type { PlacePhoto } from "../types";
 import type { Locale } from "../types";
 
@@ -26,7 +27,7 @@ function renderGallery(overrides?: Partial<{ index: number }>) {
     },
     closed: false,
   };
-  const view = render(<Gallery {...props} />);
+  const view = render(<LanguageProvider><Gallery {...props} /></LanguageProvider>);
   return { props, ...view };
 }
 
@@ -41,7 +42,7 @@ describe("Gallery", () => {
     const user = userEvent.setup();
     const { props, rerender } = renderGallery({ index: 0 });
     await user.click(screen.getByRole("button", { name: /next/i }));
-    rerender(<Gallery {...props} />);
+    rerender(<LanguageProvider><Gallery {...props} /></LanguageProvider>);
     expect(props.index).toBe(1);
     await user.click(screen.getByRole("button", { name: /previous/i }));
     expect(props.index).toBe(0);
@@ -49,8 +50,9 @@ describe("Gallery", () => {
 
   it("wraps around at the ends", async () => {
     const user = userEvent.setup();
-    const { props } = renderGallery({ index: 0 });
+    const { props, rerender } = renderGallery({ index: 0 });
     await user.click(screen.getByRole("button", { name: /previous/i }));
+    rerender(<LanguageProvider><Gallery {...props} /></LanguageProvider>);
     expect(props.index).toBe(2);
     await user.click(screen.getByRole("button", { name: /next/i }));
     expect(props.index).toBe(0);

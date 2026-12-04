@@ -66,7 +66,7 @@ function Header() {
   }, [menuOpen]);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `px-3 py-2 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-persimmon rounded ${
+    `px-2 py-2 text-sm whitespace-nowrap transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-persimmon rounded ${
       isActive
         ? "font-semibold text-persimmon underline underline-offset-4"
         : "text-cobalt hover:text-persimmon"
@@ -75,24 +75,24 @@ function Header() {
   return (
     <header className="bg-ivory/95 border-b border-parchment">
       <div className="mx-auto max-w-content px-4">
-        <div className="flex items-center justify-between gap-4 py-4">
+        <div className="flex items-center justify-between gap-3 py-4">
           <Link
             to="/"
-            className="text-lg font-semibold text-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-persimmon rounded"
+            className="shrink-0 text-base lg:text-lg font-semibold text-charcoal whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-persimmon rounded"
           >
             {site.profile.name.en}
           </Link>
-          <nav aria-label="Main" className="hidden md:flex items-center gap-1">
+          <nav aria-label="Main" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {navItems.map((item) => (
               <NavLink key={item.path} to={item.path} end={item.path === "/"} className={linkClass}>
                 {t(item.key)}
               </NavLink>
             ))}
-            <div className="ml-3 border-l border-parchment pl-3">
+            <div className="ml-2 border-l border-parchment pl-2">
               <LanguageSwitcher />
             </div>
           </nav>
-          <div className="md:hidden flex items-center gap-2">
+          <div className="lg:hidden flex items-center gap-2">
             <LanguageSwitcher />
             <button
               type="button"
@@ -113,7 +113,7 @@ function Header() {
           </div>
         </div>
         {menuOpen && (
-          <div ref={menuRef} id="mobile-menu" className="md:hidden pb-4">
+          <div ref={menuRef} id="mobile-menu" className="lg:hidden pb-4">
             <nav aria-label="Main" className="flex flex-col">
               {navItems.map((item) => (
                 <NavLink

@@ -23,7 +23,7 @@ interface LanguageContextValue {
   setLocale: (locale: Locale) => void;
   t: (key: string) => string;
   resolve: (value: Record<Locale, string>) => string;
-  localizeLinks: (text: string) => (string | { linkId: string })[];
+  localizeLinks: (text: string) => string[];
   linkUrl: (id: string) => string | null;
 }
 

@@ -18,7 +18,7 @@ export function ProjectsPage() {
               <img
                 src={project.image}
                 alt={resolve(project.title)}
-                className="aspect-[2/1] w-full object-cover"
+                className="h-48 w-full object-contain bg-white p-3"
               />
               <div className="flex flex-1 flex-col gap-3 p-5">
                 <h2 className="text-lg font-semibold text-cobalt">

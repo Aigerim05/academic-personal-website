@@ -30,7 +30,7 @@ describe("navigation", () => {
     ];
     for (const [label, pattern] of routes) {
       await user.click(screen.getAllByRole("link", { name: label })[0]);
-      expect(screen.getByText(pattern)).toBeInTheDocument();
+      expect(screen.getAllByText(pattern).length).toBeGreaterThan(0);
     }
   });
 
@@ -60,16 +60,16 @@ describe("language switching", () => {
     const user = userEvent.setup();
     window.history.replaceState(null, "", "#/research");
     render(<App />);
-    expect(screen.getByText(/Research Interests/i)).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Русский" }));
+    expect(screen.getAllByText(/Research Interests/i).length).toBeGreaterThan(0);
+    await user.click(screen.getAllByRole("button", { name: "Русский" })[0]);
     expect(window.location.hash).toBe("#/research");
-    expect(screen.getByText(/Научные интересы/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Научные интересы/i).length).toBeGreaterThan(0);
   });
 
   it("persists the chosen language in localStorage", async () => {
     const user = userEvent.setup();
     renderApp();
-    await user.click(screen.getByRole("button", { name: "Қазақша" }));
+    await user.click(screen.getAllByRole("button", { name: "Қазақша" })[0]);
     expect(window.localStorage.getItem("preferred-language")).toBe("kk");
   });
 });

@@ -62,10 +62,15 @@ export function geoJsonToPath(
       let last: Point | null = null;
       for (const [lon, lat] of ring) {
         const p = equirectangular(lon, lat, width, height, latMax, latMin, lonMin, lonMax);
-        if (!last || Math.abs(p.x - last.x) > 0.05 || Math.abs(p.y - last.y) > 0.05) {
-          segments.push(`${last ? "L" : "M"}${p.x.toFixed(2)},${p.y.toFixed(2)}`);
-          last = p;
+        // Break the path when a ring crosses the projection edge
+        // (e.g. the antimeridian) instead of drawing a streak across the map.
+        const jumps = last !== null && Math.abs(p.x - last.x) > (lonMax - lonMin) * 0.5;
+        if (!last || jumps) {
+          segments.push(`M${p.x.toFixed(2)},${p.y.toFixed(2)}`);
+        } else if (Math.abs(p.x - last.x) > 0.05 || Math.abs(p.y - last.y) > 0.05) {
+          segments.push(`L${p.x.toFixed(2)},${p.y.toFixed(2)}`);
         }
+        last = p;
       }
       if (segments.length > 2) {
         segments.push("Z");

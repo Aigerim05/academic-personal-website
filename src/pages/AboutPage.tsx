@@ -1,6 +1,7 @@
 import { useLanguage } from "../i18n/LanguageContext";
 import { site } from "../content/site";
 import { RichText } from "../components/RichText";
+import { formatMonthYear } from "../utils/dateFormat";
 
 export function AboutPage() {
   const { locale, resolve, t } = useLanguage();
@@ -70,7 +71,7 @@ export function AboutPage() {
             {latestNews.map((item) => (
               <li key={item.date} className="flex gap-4 text-sm leading-relaxed">
                 <span className="shrink-0 font-medium text-persimmon tabular-nums">
-                  {item.date}
+                  {formatMonthYear(item.date, locale)}
                 </span>
                 <span>
                   <RichText text={item.text[locale]} />

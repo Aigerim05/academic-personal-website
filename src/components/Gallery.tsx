@@ -65,7 +65,7 @@ export function Gallery({ city, photos, index, onIndexChange, onClose }: Gallery
         <img
           src={photo.src}
           alt={alt}
-          className="max-h-[60vh] w-full rounded object-contain bg-parchment/30"
+          className="mx-auto max-h-[70vh] w-auto max-w-full rounded object-contain bg-parchment/30"
         />
         {photos.length > 1 && (
           <>
