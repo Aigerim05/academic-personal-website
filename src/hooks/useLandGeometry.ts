@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 
-export interface LandGeometry {
+export interface LandFeature {
   type: string;
-  coordinates: unknown;
+  geometry: GeoJSON.Geometry;
 }
 
 /** Loads the Natural Earth land GeoJSON from the public directory. */
-export function useLandGeometry(): LandGeometry[] | null {
-  const [features, setFeatures] = useState<LandGeometry[] | null>(null);
+export function useLandFeatures(): LandFeature[] | null {
+  const [features, setFeatures] = useState<LandFeature[] | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -18,7 +18,7 @@ export function useLandGeometry(): LandGeometry[] | null {
       })
       .then((data) => {
         if (!cancelled && data && Array.isArray(data.features)) {
-          setFeatures(data.features.map((f: { geometry: LandGeometry }) => f.geometry));
+          setFeatures(data.features);
         }
       })
       .catch(() => {

@@ -931,6 +931,41 @@
       "ru": "Выберите город",
       "kk": "Қаланы таңдаңыз"
     },
+    "viewWorld": {
+      "en": "World",
+      "ru": "Мир",
+      "kk": "Әлем"
+    },
+    "viewEurope": {
+      "en": "Europe",
+      "ru": "Европа",
+      "kk": "Еуропа"
+    },
+    "viewGermany": {
+      "en": "Germany",
+      "ru": "Германия",
+      "kk": "Германия"
+    },
+    "europeanCitiesCluster": {
+      "en": "European cities",
+      "ru": "Европейские города",
+      "kk": "Еуропа қалалары"
+    },
+    "germanCitiesCluster": {
+      "en": "Cities in Germany",
+      "ru": "Города Германии",
+      "kk": "Германия қалалары"
+    },
+    "mapViewLabel": {
+      "en": "Map view",
+      "ru": "Вид карты",
+      "kk": "Картаның көрінісі"
+    },
+    "openGallery": {
+      "en": "Open photo gallery",
+      "ru": "Открыть фотогалерею",
+      "kk": "Фотогалереяны ашу"
+    },
     "privacyText": {
       "en": "This website does not collect personal information through forms or analytics. Your language preference is stored locally in your browser. External websites have their own privacy policies.",
       "ru": "Сайт не собирает персональные данные через формы или аналитику. Выбранный язык сохраняется в браузере. Внешние сайты имеют собственные правила конфиденциальности.",

@@ -67,18 +67,27 @@ export function AboutPage() {
         </div>
         <div>
           <h2 className="text-xl font-semibold text-cobalt mb-4">{t("news")}</h2>
-          <ul className="space-y-3">
+          <ol className="relative ml-2 border-l-2 border-parchment space-y-6">
             {latestNews.map((item) => (
-              <li key={item.date} className="flex gap-4 text-sm leading-relaxed">
-                <span className="shrink-0 font-medium text-persimmon tabular-nums">
-                  {formatMonthYear(item.date, locale)}
-                </span>
-                <span>
-                  <RichText text={item.text[locale]} />
-                </span>
+              <li key={item.date} className="relative ml-5">
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[26px] top-1.5 h-3 w-3 rounded-full border-2 border-persimmon bg-ivory"
+                />
+                <div className="grid gap-x-6 gap-y-1 sm:grid-cols-[9rem_minmax(0,1fr)]">
+                  <time
+                    dateTime={item.date}
+                    className="text-sm font-medium text-persimmon tabular-nums"
+                  >
+                    {formatMonthYear(item.date, locale)}
+                  </time>
+                  <p className="text-sm leading-relaxed">
+                    <RichText text={item.text[locale]} />
+                  </p>
+                </div>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
     </div>

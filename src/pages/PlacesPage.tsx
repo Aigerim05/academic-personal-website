@@ -1,88 +1,55 @@
 import { useMemo, useState } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
 import { site } from "../content/site";
-import { useLandGeometry } from "../hooks/useLandGeometry";
-import { geoJsonToPath, equirectangular, type Point } from "../utils/mapProjection";
+import { useLandFeatures } from "../hooks/useLandGeometry";
+import {
+  viewDefinitions,
+  landPath,
+  projectCity,
+  germanCityIds,
+} from "../utils/mapViews";
+import type { MapView } from "../utils/mapViews";
 import { Gallery } from "../components/Gallery";
 
-// Equirectangular map: 360° longitude over 144° latitude (84°N to 60°S)
-// keeps the correct 360:144 aspect ratio, so land shapes are not stretched.
-const MAP_WIDTH = 1000;
-const MAP_HEIGHT = 400;
+const viewOrder: MapView[] = ["world", "europe", "germany"];
 
-const LAT_MAX = 84;
-const LAT_MIN = -60;
-const LON_MIN = -180;
-const LON_MAX = 180;
-
-// Inset covers Western/Central Europe where markers cluster.
-const INSET = { lonMin: -10, lonMax: 25, latMin: 38, latMax: 56 };
-const INSET_X = 620;
-const INSET_Y = 170;
-const INSET_W = 360;
-const INSET_H = 185;
-
-const insetInView = (lon: number, lat: number) =>
-  lon >= INSET.lonMin && lon <= INSET.lonMax && lat >= INSET.latMin && lat <= INSET.latMax;
-
-function projectInset(lon: number, lat: number): Point {
-  return {
-    x: INSET_X + ((lon - INSET.lonMin) / (INSET.lonMax - INSET.lonMin)) * INSET_W,
-    y: INSET_Y + ((INSET.latMax - lat) / (INSET.latMax - INSET.latMin)) * INSET_H,
-  };
-}
-
-// Manual placement for the closely spaced European cities inside the inset:
-// marker offsets (from the true projected point) with leader lines and
-// per-city label anchors keep every city individually readable and selectable.
-interface InsetCityLayout {
-  dx: number;
-  dy: number;
-  labelDx: number;
-  labelDy: number;
-  labelAnchor: "start" | "middle" | "end";
-}
-
-const insetLayout: Record<string, InsetCityLayout> = {
-  amsterdam: { dx: 0, dy: 0, labelDx: 0, labelDy: -14, labelAnchor: "middle" },
-  bochum: { dx: 34, dy: -36, labelDx: 0, labelDy: 18, labelAnchor: "middle" },
-  dusseldorf: { dx: -52, dy: 6, labelDx: -10, labelDy: 4, labelAnchor: "end" },
-  cologne: { dx: 27, dy: 5, labelDx: 11, labelDy: 4, labelAnchor: "start" },
-  bonn: { dx: -50, dy: 32, labelDx: 0, labelDy: 22, labelAnchor: "middle" },
-  dresden: { dx: 0, dy: 0, labelDx: 0, labelDy: -14, labelAnchor: "middle" },
-  prague: { dx: 0, dy: 0, labelDx: 12, labelDy: 8, labelAnchor: "start" },
-  budva: { dx: 0, dy: 0, labelDx: 0, labelDy: -14, labelAnchor: "middle" },
+// World-view cluster: all European cities collapse into one labeled group marker.
+// Position is the centroid of the European city coordinates.
+const EUROPE_CLUSTER = {
+  id: "europe-cluster",
+  longitude: 10.5,
+  latitude: 50.0,
+  targetView: "europe" as MapView,
 };
 
 export function PlacesPage() {
   const { locale, t, resolve } = useLanguage();
-  const geometries = useLandGeometry();
+  const features = useLandFeatures();
+  const [view, setView] = useState<MapView>("world");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [photoIndex, setPhotoIndex] = useState(0);
 
-  const mainPaths = useMemo(() => {
-    if (!geometries) return [];
-    return geometries.map((geometry, i) => ({
-      key: i,
-      d: geoJsonToPath(geometry, MAP_WIDTH, MAP_HEIGHT, LAT_MAX, LAT_MIN, LON_MIN, LON_MAX),
-    }));
-  }, [geometries]);
+  const { width, height } = viewDefinitions[view];
 
-  const insetPaths = useMemo(() => {
-    if (!geometries) return [];
-    return geometries.map((geometry, i) => ({
+  const landPaths = useMemo(() => {
+    if (!features) return [];
+    return features.map((feature, i) => ({
       key: i,
-      d: geoJsonToPath(
-        geometry,
-        INSET_W,
-        INSET_H,
-        INSET.latMax,
-        INSET.latMin,
-        INSET.lonMin,
-        INSET.lonMax,
-      ),
+      d: landPath(view, feature),
     }));
-  }, [geometries]);
+  }, [features, view]);
+
+  const citiesInView = useMemo(() => {
+    if (view === "world") {
+      return site.places.filter((p) => !isEuropeanClustered(p));
+    }
+    if (view === "europe") {
+      return site.places.filter(
+        (p) => isEuropeanClustered(p) && !germanCityIds.has(p.id),
+      );
+    }
+    return site.places.filter((p) => germanCityIds.has(p.id));
+  }, [view]);
 
   const selected = site.places.find((p) => p.id === selectedId) ?? null;
 
@@ -97,12 +64,12 @@ export function PlacesPage() {
     count: place.photos.length,
   }));
 
-  const mainCities = site.places.filter(
-    (place) => !insetInView(place.longitude, place.latitude),
-  );
-  const insetCities = site.places.filter((place) =>
-    insetInView(place.longitude, place.latitude),
-  );
+  const viewButtonClass = (active: boolean) =>
+    `rounded px-4 py-1.5 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-persimmon ${
+      active
+        ? "bg-cobalt text-ivory font-semibold"
+        : "text-cobalt hover:bg-parchment/40"
+    }`;
 
   return (
     <div className="space-y-8">
@@ -113,111 +80,73 @@ export function PlacesPage() {
         </p>
       </div>
 
+      <div
+        role="tablist"
+        aria-label={t("mapViewLabel")}
+        className="inline-flex gap-1 rounded-lg border border-parchment bg-white/60 p-1"
+      >
+        {viewOrder.map((v) => (
+          <button
+            key={v}
+            role="tab"
+            type="button"
+            aria-selected={view === v}
+            onClick={() => setView(v)}
+            className={viewButtonClass(view === v)}
+          >
+            {t(`view${v.charAt(0).toUpperCase()}${v.slice(1)}`)}
+          </button>
+        ))}
+      </div>
+
       <div className="rounded-lg border border-parchment bg-white/60 p-3">
         <svg
-          viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
+          viewBox={`0 0 ${width} ${height}`}
           className="h-auto w-full"
           role="img"
           aria-label={t("selectCity")}
         >
-          <defs>
-            <clipPath id="inset-clip">
-              <rect x={INSET_X} y={INSET_Y} width={INSET_W} height={INSET_H} rx="6" />
-            </clipPath>
-          </defs>
+          <rect width={width} height={height} fill="#DCE6EE" rx="6" />
+          {landPaths.map(({ key, d }) =>
+            d ? (
+              <path key={key} d={d} fill="#D8CEB5" stroke="#C4B89C" strokeWidth="0.5" />
+            ) : null,
+          )}
 
-          <rect width={MAP_WIDTH} height={MAP_HEIGHT} fill="#EFE9DC" rx="6" />
-          {mainPaths.map(({ key, d }) => (
-            <path key={key} d={d} fill="#D8CEB5" stroke="#C4B89C" strokeWidth="0.5" />
-          ))}
-
-          {/* Highlights the region shown enlarged in the inset */}
-          <rect
-            x={equirectangular(INSET.lonMin, 0, MAP_WIDTH, MAP_HEIGHT, LAT_MAX, LAT_MIN, LON_MIN, LON_MAX).x}
-            y={equirectangular(0, INSET.latMax, MAP_WIDTH, MAP_HEIGHT, LAT_MAX, LAT_MIN, LON_MIN, LON_MAX).y}
-            width={((INSET.lonMax - INSET.lonMin) / (LON_MAX - LON_MIN)) * MAP_WIDTH}
-            height={((INSET.latMax - INSET.latMin) / (LAT_MAX - LAT_MIN)) * MAP_HEIGHT}
-            fill="none"
-            stroke="#A34E2C"
-            strokeWidth="1"
-            strokeDasharray="4 3"
-          />
-
-          {/* Regional inset for closely spaced European cities */}
-          <g>
-            <rect
-              x={INSET_X}
-              y={INSET_Y}
-              width={INSET_W}
-              height={INSET_H}
-              rx="6"
-              fill="#F5F1E6"
-              stroke="#C4B89C"
-              strokeWidth="1.5"
+          {view === "world" && (
+            <ClusterMarker
+              x={viewDefinitions.world.projection([EUROPE_CLUSTER.longitude, EUROPE_CLUSTER.latitude])![0]}
+              y={viewDefinitions.world.projection([EUROPE_CLUSTER.longitude, EUROPE_CLUSTER.latitude])![1]}
+              label={t("europeanCitiesCluster")}
+              count={site.places.filter(isEuropeanClustered).length}
+              onSelect={() => setView("europe")}
+              openLabel={t("openGallery")}
             />
-            <g clipPath="url(#inset-clip)">
-              {insetPaths.map(({ key, d }) => (
-                <path key={key} d={d} fill="#D8CEB5" stroke="#C4B89C" strokeWidth="0.8" />
-              ))}
-              {insetCities.map((place) => {
-                const layout = insetLayout[place.id];
-                const truePoint = projectInset(place.longitude, place.latitude);
-                if (!layout || (layout.dx === 0 && layout.dy === 0)) return null;
-                return (
-                  <line
-                    key={`leader-${place.id}`}
-                    x1={truePoint.x + layout.dx}
-                    y1={truePoint.y + layout.dy}
-                    x2={truePoint.x}
-                    y2={truePoint.y}
-                    stroke="#A34E2C"
-                    strokeWidth="0.9"
-                  />
-                );
-              })}
-            </g>
-          </g>
+          )}
 
-          {/* Markers outside the inset region (on main map) */}
-          {mainCities.map((place) => {
-            const { x, y } = equirectangular(
-              place.longitude,
-              place.latitude,
-              MAP_WIDTH,
-              MAP_HEIGHT,
-              LAT_MAX,
-              LAT_MIN,
-              LON_MIN,
-              LON_MAX,
-            );
+          {view === "europe" && (
+            <ClusterMarker
+              x={viewDefinitions.europe.projection([10.2, 50.6])![0]}
+              y={viewDefinitions.europe.projection([10.2, 50.6])![1]}
+              label={t("germanCitiesCluster")}
+              count={germanCityIds.size}
+              onSelect={() => setView("germany")}
+              openLabel={t("openGallery")}
+            />
+          )}
+
+          {citiesInView.map((place) => {
+            const point = projectCity(view, place);
+            if (!point) return null;
             return (
               <Marker
                 key={place.id}
-                x={x}
-                y={y}
+                x={point.x}
+                y={point.y}
                 name={resolve(place.name)}
                 active={selectedId === place.id}
                 onSelect={() => selectCity(place.id)}
-              />
-            );
-          })}
-
-          {/* Markers inside the inset region */}
-          {insetCities.map((place) => {
-            const layout = insetLayout[place.id] ?? { dx: 0, dy: 0, labelDx: 0, labelDy: -14, labelAnchor: "middle" as const };
-            const truePoint = projectInset(place.longitude, place.latitude);
-            return (
-              <Marker
-                key={place.id}
-                x={truePoint.x + layout.dx}
-                y={truePoint.y + layout.dy}
-                name={resolve(place.name)}
-                active={selectedId === place.id}
-                onSelect={() => selectCity(place.id)}
-                labelDx={layout.labelDx}
-                labelDy={layout.labelDy}
-                labelAnchor={layout.labelAnchor}
-                small
+                label={t("openGallery")}
               />
             );
           })}
@@ -262,49 +191,87 @@ export function PlacesPage() {
   );
 }
 
+function isEuropeanClustered(place: { longitude: number; latitude: number; id: string }) {
+  return (
+    place.longitude < 30 &&
+    place.longitude > -10 &&
+    place.latitude > 38 &&
+    place.latitude < 56
+  ) || germanCityIds.has(place.id);
+}
+
 function Marker({
   x,
   y,
   name,
   active,
   onSelect,
-  labelDx = 0,
-  labelDy = -12,
-  labelAnchor = "middle",
-  small = false,
+  label,
 }: {
   x: number;
   y: number;
   name: string;
   active: boolean;
   onSelect: () => void;
-  labelDx?: number;
-  labelDy?: number;
-  labelAnchor?: "start" | "middle" | "end";
-  small?: boolean;
+  label: string;
 }) {
-  const radius = small ? (active ? 6 : 4.5) : active ? 8 : 6;
   return (
-    <g transform={`translate(${x}, ${y})`}>
+    <g
+      transform={`translate(${x}, ${y})`}
+      className="cursor-pointer"
+      onClick={onSelect}
+      tabIndex={0}
+      role="button"
+      aria-label={`${name}. ${label}`}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") onSelect();
+      }}
+    >
       <circle
-        r={radius}
+        r={active ? 8 : 6}
         fill={active ? "#CB6940" : "#405779"}
         stroke="#FAF8F3"
         strokeWidth="2"
-        className="cursor-pointer transition-all"
+        className="transition-all"
       />
-      <circle r="14" fill="transparent" className="cursor-pointer" onClick={onSelect} />
-      <text
-        x={labelDx}
-        y={labelDy}
-        textAnchor={labelAnchor}
-        className="pointer-events-none select-none fill-charcoal"
-        fontSize="11"
-        fontWeight={active ? 600 : 400}
-      >
-        {name}
-      </text>
       <title>{name}</title>
+    </g>
+  );
+}
+
+function ClusterMarker({
+  x,
+  y,
+  label,
+  count,
+  onSelect,
+  openLabel,
+}: {
+  x: number;
+  y: number;
+  label: string;
+  count: number;
+  onSelect: () => void;
+  openLabel: string;
+}) {
+  return (
+    <g
+      transform={`translate(${x}, ${y})`}
+      className="cursor-pointer"
+      onClick={onSelect}
+      tabIndex={0}
+      role="button"
+      aria-label={`${label}. ${openLabel}`}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") onSelect();
+      }}
+    >
+      <circle r="14" fill="#CB6940" fillOpacity="0.25" />
+      <circle r="8" fill="#CB6940" stroke="#FAF8F3" strokeWidth="2" />
+      <text x="14" y="4" fontSize="12" className="pointer-events-none select-none fill-charcoal">
+        {label} ({count})
+      </text>
+      <title>{label}</title>
     </g>
   );
 }
