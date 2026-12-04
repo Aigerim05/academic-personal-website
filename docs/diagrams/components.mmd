@@ -1,0 +1,16 @@
+flowchart TB
+    V[Visitor browser] --> A[React application]
+    A --> H[Header and navigation]
+    A --> R[Hash router]
+    A --> F[Footer and privacy statement]
+    H --> L[Language context]
+    L --> S[(Browser localStorage)]
+    R --> P[Six page components]
+    P --> C[Local multilingual content]
+    L --> C
+    P --> M[World map and gallery]
+    P --> I[Local image assets]
+    M --> C
+    M --> I
+    B[Vite static build] --> D[InfinityFree HTTPS hosting]
+    D --> V

@@ -1,0 +1,940 @@
+{
+  "profile": {
+    "name": {
+      "en": "Aigerim Darmesh",
+      "ru": "Айгерим Дармеш",
+      "kk": "Айгерім Дармеш"
+    },
+    "title": {
+      "en": "Senior Computer Science Student & Researcher",
+      "ru": "Студентка выпускного курса и исследовательница в области компьютерных наук",
+      "kk": "Компьютерлік ғылымдар бойынша бітіруші курс студенті және зерттеуші"
+    },
+    "photo": "/images/profile_photo.jpg",
+    "email": "a_darmesh@kbtu.kz",
+    "linkedin": "https://www.linkedin.com/in/darmesha/",
+    "github": "https://github.com/Aigerim05?tab=repositories"
+  },
+  "organizationLinks": {
+    "kbtu": "https://kbtu.edu.kz/en/",
+    "lyceum134": "https://134.alschool.kz/",
+    "lyceum90": null,
+    "mpi": "https://www.mpi-sp.org/",
+    "asia": "https://asiabiega.github.io/",
+    "flis": "https://kbtu.edu.kz/en/schools/school-of-information-technology-and-engineering/scientific-and-applied-research-of-the-school-of-information-technology-and-engineering",
+    "nfactorial": "https://www.nfactorial.school/",
+    "kumbel": "https://kazfond.kz/en/kumbel-lab/",
+    "tandauym": null
+  },
+  "about": {
+    "en": [
+      "I am a fourth-year undergraduate student studying Information Systems at [Kazakh-British Technical University](kbtu) (KBTU). Before university, I attended [Lyceum No. 134](lyceum134) and Lyceum No. 90 in Almaty, Kazakhstan, both of which specialize in physics and mathematics.",
+      "My research interests lie at the intersection of natural language processing (NLP), human-centered AI, and responsible computing. I am particularly interested in multilingual language models, low-resource languages, and the broader social implications of AI systems. During my undergraduate studies, I have studied machine learning, deep learning, data mining, statistics, and algorithms.",
+      "In the future, I aim to develop my expertise in data science while continuing to pursue research, particularly in NLP. I am interested in developing AI systems that are more accessible, reliable, and responsive to the needs of diverse communities."
+    ],
+    "ru": [
+      "Я студентка четвёртого курса образовательной программы «Информационные системы» в [Казахстанско-Британском техническом университете](kbtu) (КБТУ). До поступления в университет я училась в [лицее № 134](lyceum134) и лицее № 90 города Алматы с физико-математическим уклоном.",
+      "Мои научные интересы находятся на пересечении обработки естественного языка (NLP), человекоцентричного искусственного интеллекта и ответственного применения вычислительных технологий. Меня особенно интересуют многоязычные языковые модели, языки с ограниченными цифровыми ресурсами и влияние искусственного интеллекта на общество. В университете я изучала машинное обучение, глубокое обучение, интеллектуальный анализ данных, статистику и алгоритмы.",
+      "В будущем я планирую развиваться как специалист в области науки о данных и продолжать заниматься исследованиями, особенно в сфере NLP. Мне интересно создавать доступные и надёжные системы искусственного интеллекта, учитывающие потребности различных сообществ."
+    ],
+    "kk": [
+      "Мен [Қазақстан-Британ техникалық университетінде](kbtu) (ҚБТУ) «Ақпараттық жүйелер» білім беру бағдарламасы бойынша төртінші курста оқимын. Университетке түскенге дейін Алматы қаласындағы физика-математика бағытындағы [№ 134 лицейде](lyceum134) және № 90 лицейде білім алдым.",
+      "Менің ғылыми қызығушылықтарым табиғи тілді өңдеу (NLP), адамға бағдарланған жасанды интеллект және есептеу технологияларын жауапкершілікпен қолдану бағыттарын қамтиды. Мені көптілді тілдік модельдер, цифрлық ресурстары шектеулі тілдер және жасанды интеллекттің қоғамға әсері қызықтырады. Университетте машиналық оқыту, терең оқыту, деректерді интеллектуалды талдау, статистика және алгоритмдер пәндерін оқыдым.",
+      "Болашақта деректер ғылымы саласында маман ретінде дамып, ғылыми зерттеулерімді, әсіресе NLP бағытында, жалғастыруды жоспарлап отырмын. Әртүрлі қауымдастықтардың қажеттіліктерін ескеретін, қолжетімді әрі сенімді жасанды интеллект жүйелерін әзірлеуге қызығамын."
+    ]
+  },
+  "news": [
+    {
+      "date": "2026-11",
+      "text": {
+        "en": "Our research team completed the data collection phase of our study on human perception of dominant colors.",
+        "ru": "Наша исследовательская команда завершила сбор данных для исследования восприятия доминирующих цветов человеком.",
+        "kk": "Зерттеу тобымыз адамның басым түстерді қабылдауын зерттеу үшін деректер жинауды аяқтады."
+      }
+    },
+    {
+      "date": "2026-10",
+      "text": {
+        "en": "I successfully defended my industrial internship report at [KBTU](kbtu).",
+        "ru": "Я успешно защитила отчёт по производственной практике в [КБТУ](kbtu).",
+        "kk": "[ҚБТУ-да](kbtu) өндірістік тәжірибе бойынша есебімді сәтті қорғадым."
+      }
+    },
+    {
+      "date": "2026-09",
+      "text": {
+        "en": "I achieved an overall band score of 7.5 on the IELTS exam.",
+        "ru": "Я сдала экзамен IELTS с общим баллом 7.5.",
+        "kk": "IELTS емтиханын тапсырып, жалпы 7.5 балл жинадым."
+      }
+    },
+    {
+      "date": "2026-08",
+      "text": {
+        "en": "I completed my summer research internship at the [Max Planck Institute for Security and Privacy](mpi) in Bochum, Germany.",
+        "ru": "Я завершила летнюю исследовательскую стажировку в [Институте безопасности и конфиденциальности имени Макса Планка](mpi) в Бохуме, Германия.",
+        "kk": "Германияның Бохум қаласындағы [Макс Планк атындағы Қауіпсіздік және құпиялылық институтында](mpi) жазғы зерттеу тағылымдамамды аяқтадым."
+      }
+    },
+    {
+      "date": "2026-06",
+      "text": {
+        "en": "I joined the Responsible Computing group at [MPI-SP](mpi) as a summer research intern.",
+        "ru": "Я присоединилась к исследовательской группе Responsible Computing в [MPI-SP](mpi) в качестве летнего стажёра.",
+        "kk": "[MPI-SP](mpi) институтының Responsible Computing зерттеу тобына жазғы тағылымдамадан өтуші ретінде қосылдым."
+      }
+    }
+  ],
+  "education": [
+    {
+      "id": "kbtu",
+      "years": "2023–2027",
+      "expected": true,
+      "name": {
+        "en": "Kazakh-British Technical University",
+        "ru": "Казахстанско-Британский технический университет",
+        "kk": "Қазақстан-Британ техникалық университеті"
+      },
+      "degree": {
+        "en": "Bachelor’s Degree in Information Systems",
+        "ru": "Бакалавриат по направлению «Информационные системы»",
+        "kk": "«Ақпараттық жүйелер» бойынша бакалавриат"
+      },
+      "description": {
+        "en": "I am pursuing my undergraduate degree in Information Systems, with a particular interest in data science, artificial intelligence, and software engineering.",
+        "ru": "Я получаю высшее образование по направлению «Информационные системы». Меня особенно интересуют анализ данных, искусственный интеллект и программная инженерия.",
+        "kk": "«Ақпараттық жүйелер» бағдарламасы бойынша білім алып жатырмын. Мені деректерді талдау, жасанды интеллект және бағдарламалық инженерия қызықтырады."
+      }
+    },
+    {
+      "id": "lyceum134",
+      "years": "2021–2023",
+      "name": {
+        "en": "Lyceum No. 134",
+        "ru": "Лицей № 134",
+        "kk": "№ 134 лицей"
+      },
+      "description": {
+        "en": "I completed my upper secondary education with a focus on physics and mathematics.",
+        "ru": "Я завершила среднее образование с углублённым изучением физики и математики.",
+        "kk": "Физика мен математиканы тереңдетіп оқып, орта білімімді аяқтадым."
+      }
+    },
+    {
+      "id": "lyceum90",
+      "years": "2013–2021",
+      "name": {
+        "en": "Lyceum No. 90",
+        "ru": "Лицей № 90",
+        "kk": "№ 90 лицей"
+      },
+      "description": {
+        "en": "I studied in a physics and mathematics-focused environment.",
+        "ru": "Я училась в лицее с физико-математическим уклоном.",
+        "kk": "Физика-математика бағытындағы лицейде білім алдым."
+      }
+    }
+  ],
+  "courses": [
+    {
+      "en": "Machine Learning",
+      "ru": "Машинное обучение",
+      "kk": "Машиналық оқыту"
+    },
+    {
+      "en": "Deep Learning",
+      "ru": "Глубокое обучение",
+      "kk": "Терең оқыту"
+    },
+    {
+      "en": "Data Mining",
+      "ru": "Интеллектуальный анализ данных",
+      "kk": "Деректерді интеллектуалды талдау"
+    },
+    {
+      "en": "Statistics",
+      "ru": "Статистика",
+      "kk": "Статистика"
+    },
+    {
+      "en": "Algorithms and Data Structures",
+      "ru": "Алгоритмы и структуры данных",
+      "kk": "Алгоритмдер және деректер құрылымдары"
+    },
+    {
+      "en": "Linear Algebra",
+      "ru": "Линейная алгебра",
+      "kk": "Сызықтық алгебра"
+    },
+    {
+      "en": "Database Systems",
+      "ru": "Базы данных",
+      "kk": "Деректер қорлары"
+    },
+    {
+      "en": "Computer Networks",
+      "ru": "Компьютерные сети",
+      "kk": "Компьютерлік желілер"
+    },
+    {
+      "en": "Object-Oriented Programming",
+      "ru": "Объектно-ориентированное программирование",
+      "kk": "Объектіге бағытталған бағдарламалау"
+    }
+  ],
+  "research": [
+    {
+      "title": {
+        "en": "Research Interests",
+        "ru": "Научные интересы",
+        "kk": "Ғылыми қызығушылықтар"
+      },
+      "text": {
+        "en": "My research interests lie at the intersection of natural language processing, human-centered AI, and responsible computing. I am particularly interested in multilingual language models, low-resource languages, and the evaluation of AI systems across different linguistic and social contexts. I am also interested in how computational methods can help us better understand human behavior and social phenomena.",
+        "ru": "Мои научные интересы находятся на пересечении обработки естественного языка, человекоцентричного искусственного интеллекта и ответственного применения вычислительных технологий. Меня интересуют многоязычные модели, языки с ограниченными цифровыми ресурсами и оценка систем ИИ в различных языковых и социальных контекстах. Мне также интересны вычислительные методы изучения человеческого поведения и социальных явлений.",
+        "kk": "Менің ғылыми қызығушылықтарым табиғи тілді өңдеу, адамға бағдарланған жасанды интеллект және есептеу технологияларын жауапкершілікпен қолдану бағыттарын қамтиды. Мені көптілді модельдер, ресурстары шектеулі тілдер және ЖИ жүйелерін әртүрлі тілдік және әлеуметтік контекстерде бағалау қызықтырады. Сонымен қатар, адамның мінез-құлқы мен әлеуметтік құбылыстарды есептеу әдістерімен зерттеуге қызығамын."
+      }
+    },
+    {
+      "title": {
+        "en": "Max Planck Institute for Security and Privacy",
+        "ru": "Институт имени Макса Планка",
+        "kk": "Макс Планк институты"
+      },
+      "text": {
+        "en": "In the summer of 2026, I joined the [Max Planck Institute for Security and Privacy](mpi) in Bochum, Germany, as a research intern in the Responsible Computing group led by Professor [Asia Biega](asia). My research focused on applying natural language processing methods to study environmental discourse on social media. This experience allowed me to explore the intersection of computer science and computational social science.",
+        "ru": "Летом 2026 года я проходила стажировку в [Институте безопасности и конфиденциальности имени Макса Планка](mpi) в Бохуме, Германия, в группе Responsible Computing под руководством профессора [Асии Бьеги](asia). Моё исследование было посвящено применению методов обработки естественного языка для изучения экологического дискурса в социальных сетях.",
+        "kk": "2026 жылдың жазында Германияның Бохум қаласындағы [Макс Планк атындағы Қауіпсіздік және құпиялылық институтында](mpi) профессор [Азия Бьега](asia) жетекшілік ететін Responsible Computing тобында тағылымдамадан өттім. Зерттеуім әлеуметтік желілердегі экологиялық пікірталастарды табиғи тілді өңдеу әдістерімен зерттеуге бағытталды."
+      }
+    },
+    {
+      "title": {
+        "en": "Undergraduate Research",
+        "ru": "Исследования в рамках бакалавриата",
+        "kk": "Бакалавриат аясындағы зерттеулер"
+      },
+      "text": {
+        "en": "I am currently working on my undergraduate thesis at [FLIS Lab](flis) at [Kazakh-British Technical University](kbtu). My research explores human perception of dominant colors in images and its relationship with computational approaches to image analysis.",
+        "ru": "Я работаю над дипломным исследованием в лаборатории [FLIS Lab](flis) [КБТУ](kbtu). Моё исследование посвящено восприятию доминирующих цветов на изображениях человеком и его связи с вычислительными методами анализа изображений.",
+        "kk": "Қазіргі уақытта [ҚБТУ-дағы](kbtu) [FLIS Lab](flis) зертханасында дипломдық зерттеуімді жүргізіп жатырмын. Зерттеуім адамның суреттердегі басым түстерді қабылдауына және кескіндерді талдаудың есептеу әдістерімен байланысына бағытталған."
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "salesgym",
+      "title": {
+        "en": "SalesGym.app",
+        "ru": "SalesGym.app",
+        "kk": "SalesGym.app"
+      },
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7352992570626498560/",
+      "technologies": [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "Azure OpenAI"
+      ],
+      "image": "/images/projects/salesgym.png",
+      "description": {
+        "en": "An AI-powered sales training platform for practicing realistic conversations with simulated customers. I developed it during the nFactorial Incubator.",
+        "ru": "Платформа на основе ИИ для развития навыков продаж через диалоги с виртуальными клиентами. Я разработала её в рамках nFactorial Incubator.",
+        "kk": "Виртуалды клиенттермен диалог арқылы сату дағдыларын дамытуға арналған ЖИ платформасы. Оны nFactorial Incubator аясында әзірледім."
+      }
+    },
+    {
+      "id": "fitness",
+      "title": {
+        "en": "Personalized Workout & Nutrition Plans",
+        "ru": "Персонализированные планы тренировок и питания",
+        "kk": "Жеке жаттығу және тамақтану жоспарлары"
+      },
+      "url": "https://github.com/Aigerim05/Personalized-Workout-Nutrition-plans-generation-",
+      "technologies": [
+        "Python",
+        "K-Means",
+        "XGBoost",
+        "scikit-learn"
+      ],
+      "image": "/images/projects/fitness.png",
+      "description": {
+        "en": "A recommendation system that generates personalized exercise and nutrition plans based on individual goals and user characteristics.",
+        "ru": "Рекомендательная система для составления индивидуальных планов тренировок и питания с учётом целей и характеристик пользователя.",
+        "kk": "Пайдаланушының мақсаттары мен ерекшеліктеріне сәйкес жеке жаттығу және тамақтану жоспарларын құрастыратын ұсынымдық жүйе."
+      }
+    },
+    {
+      "id": "insurance",
+      "title": {
+        "en": "Kazakhstan Car Insurance Pricing",
+        "ru": "Стоимость автострахования в Казахстане",
+        "kk": "Қазақстандағы автосақтандыру құны"
+      },
+      "url": "https://github.com/Aigerim05/Kazakhstan-Car-Insurance-Pricing-Regression-Modeling",
+      "technologies": [
+        "Python",
+        "Pandas",
+        "Regression"
+      ],
+      "image": "/images/projects/insurance.png",
+      "description": {
+        "en": "A machine learning project exploring factors that influence car insurance premiums in Kazakhstan through regression modeling and data analysis.",
+        "ru": "Проект машинного обучения для изучения факторов стоимости автострахования в Казахстане с помощью анализа данных и регрессионных моделей.",
+        "kk": "Қазақстандағы автосақтандыру құнына әсер ететін факторларды деректерді талдау және регрессиялық модельдер арқылы зерттейтін жоба."
+      }
+    },
+    {
+      "id": "technodom",
+      "title": {
+        "en": "Technodom Data Pipeline",
+        "ru": "Пайплайн данных Technodom",
+        "kk": "Technodom деректер конвейері"
+      },
+      "url": "https://github.com/Aigerim05/DC_Final_Project",
+      "technologies": [
+        "Python",
+        "Apache Airflow",
+        "Playwright",
+        "SQLite"
+      ],
+      "image": "/images/projects/technodom.png",
+      "description": {
+        "en": "An automated ETL pipeline for collecting, transforming and storing product data from Technodom, with scheduled execution.",
+        "ru": "Автоматизированный ETL-пайплайн для сбора, преобразования и хранения данных о товарах Technodom с запуском по расписанию.",
+        "kk": "Technodom тауарлары туралы деректерді кесте бойынша жинауға, түрлендіруге және сақтауға арналған автоматтандырылған ETL конвейері."
+      }
+    }
+  ],
+  "communities": [
+    {
+      "id": "kbtu",
+      "name": "KBTU",
+      "role": {
+        "en": "Undergraduate Student",
+        "ru": "Студентка бакалавриата",
+        "kk": "Бакалавриат студенті"
+      },
+      "description": {
+        "en": "I am part of the KBTU academic community, where I pursue my undergraduate degree and participate in research activities.",
+        "ru": "Я являюсь частью академического сообщества КБТУ, где получаю высшее образование и участвую в исследованиях.",
+        "kk": "Мен ҚБТУ академиялық қауымдастығының мүшесімін. Мұнда жоғары білім алып, ғылыми зерттеулерге қатысамын."
+      },
+      "logo": "/images/communities/kbtu.png"
+    },
+    {
+      "id": "nfactorial",
+      "name": "nFactorial",
+      "role": {
+        "en": "Incubator Alumna & Technical Mentor",
+        "ru": "Выпускница инкубатора и технический ментор",
+        "kk": "Инкубатор түлегі және техникалық ментор"
+      },
+      "description": {
+        "en": "nFactorial brings together developers, entrepreneurs, and technology professionals. I joined through its summer incubator program, where I developed my own AI product. I later contributed as a technical mentor.",
+        "ru": "nFactorial объединяет разработчиков, предпринимателей и специалистов в области технологий. Я присоединилась к сообществу через летний инкубатор, где разработала свой ИИ-продукт. Позже участвовала в качестве технического ментора.",
+        "kk": "nFactorial әзірлеушілерді, кәсіпкерлерді және технология мамандарын біріктіреді. Жазғы инкубаторда өз ЖИ өнімімді әзірледім. Кейін техникалық ментор ретінде үлес қостым."
+      },
+      "logo": "/images/communities/nfactorial.png"
+    },
+    {
+      "id": "kumbel",
+      "name": "Kumbel LAB",
+      "role": {
+        "en": "Mentor",
+        "ru": "Ментор",
+        "kk": "Ментор"
+      },
+      "description": {
+        "en": "Kumbel LAB supports young women in developing technical and professional skills. As a mentor, I supported students in their education and professional development.",
+        "ru": "Kumbel LAB помогает девушкам развивать технические и профессиональные навыки. В качестве ментора я поддерживала студенток в обучении и профессиональном развитии.",
+        "kk": "Kumbel LAB қыздардың техникалық және кәсіби дағдыларын дамытуға көмектеседі. Ментор ретінде студенттерге білім алу және кәсіби даму барысында қолдау көрсеттім."
+      },
+      "logo": "/images/communities/kumbel.jpeg"
+    },
+    {
+      "id": "tandauym",
+      "name": "Tañdauym",
+      "role": {
+        "en": "Scholarship Recipient & Community Member",
+        "ru": "Стипендиатка и участница сообщества",
+        "kk": "Стипендиат және қауымдастық мүшесі"
+      },
+      "description": {
+        "en": "Tañdauym supports young women in STEM in Kazakhstan. As a scholarship recipient, I became part of a community of women pursuing careers in science, engineering, and technology.",
+        "ru": "Tañdauym поддерживает девушек в STEM в Казахстане. Став стипендиаткой, я присоединилась к сообществу женщин, развивающих карьеру в науке, инженерии и технологиях.",
+        "kk": "Tañdauym Қазақстандағы STEM саласындағы қыздарға қолдау көрсетеді. Стипендиат ретінде ғылым, инженерия және технология салаларында дамып жүрген әйелдер қауымдастығына қосылдым."
+      },
+      "logo": "/images/communities/tandauym.png"
+    }
+  ],
+  "placesIntro": {
+    "en": "I enjoy exploring new places and capturing moments through photography. Here are some of the cities I have visited. Select a location on the map to explore my photographs.",
+    "ru": "Мне нравится открывать новые места и сохранять моменты с помощью фотографии. Выберите город на карте, чтобы посмотреть мои фотографии.",
+    "kk": "Жаңа жерлерді аралап, ерекше сәттерді фотосурет арқылы есте сақтауды ұнатамын. Фотосуреттерімді көру үшін картадан қала таңдаңыз."
+  },
+  "places": [
+    {
+      "id": "prague",
+      "name": {
+        "en": "Prague",
+        "ru": "Прага",
+        "kk": "Прага"
+      },
+      "country": {
+        "en": "Czechia",
+        "ru": "Чехия",
+        "kk": "Чехия"
+      },
+      "latitude": 50.0755,
+      "longitude": 14.4378,
+      "photos": [
+        {
+          "src": "/images/places/prague/1.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        },
+        {
+          "src": "/images/places/prague/2.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        },
+        {
+          "src": "/images/places/prague/3.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "dresden",
+      "name": {
+        "en": "Dresden",
+        "ru": "Дрезден",
+        "kk": "Дрезден"
+      },
+      "country": {
+        "en": "Germany",
+        "ru": "Германия",
+        "kk": "Германия"
+      },
+      "latitude": 51.0504,
+      "longitude": 13.7373,
+      "photos": [
+        {
+          "src": "/images/places/dresden/1.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "bonn",
+      "name": {
+        "en": "Bonn",
+        "ru": "Бонн",
+        "kk": "Бонн"
+      },
+      "country": {
+        "en": "Germany",
+        "ru": "Германия",
+        "kk": "Германия"
+      },
+      "latitude": 50.7374,
+      "longitude": 7.0982,
+      "photos": [
+        {
+          "src": "/images/places/bonn/1.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        },
+        {
+          "src": "/images/places/bonn/2.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "cologne",
+      "name": {
+        "en": "Cologne",
+        "ru": "Кёльн",
+        "kk": "Кёльн"
+      },
+      "country": {
+        "en": "Germany",
+        "ru": "Германия",
+        "kk": "Германия"
+      },
+      "latitude": 50.9375,
+      "longitude": 6.9603,
+      "photos": [
+        {
+          "src": "/images/places/cologne/1.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        },
+        {
+          "src": "/images/places/cologne/2.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "bochum",
+      "name": {
+        "en": "Bochum",
+        "ru": "Бохум",
+        "kk": "Бохум"
+      },
+      "country": {
+        "en": "Germany",
+        "ru": "Германия",
+        "kk": "Германия"
+      },
+      "latitude": 51.4818,
+      "longitude": 7.2162,
+      "photos": [
+        {
+          "src": "/images/places/bochum/1.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        },
+        {
+          "src": "/images/places/bochum/2.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "dusseldorf",
+      "name": {
+        "en": "Düsseldorf",
+        "ru": "Дюссельдорф",
+        "kk": "Дюссельдорф"
+      },
+      "country": {
+        "en": "Germany",
+        "ru": "Германия",
+        "kk": "Германия"
+      },
+      "latitude": 51.2277,
+      "longitude": 6.7735,
+      "photos": [
+        {
+          "src": "/images/places/dusseldorf/1.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        },
+        {
+          "src": "/images/places/dusseldorf/2.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "amsterdam",
+      "name": {
+        "en": "Amsterdam",
+        "ru": "Амстердам",
+        "kk": "Амстердам"
+      },
+      "country": {
+        "en": "Netherlands",
+        "ru": "Нидерланды",
+        "kk": "Нидерланд"
+      },
+      "latitude": 52.3676,
+      "longitude": 4.9041,
+      "photos": [
+        {
+          "src": "/images/places/amsterdam/1.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        },
+        {
+          "src": "/images/places/amsterdam/2.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "astana",
+      "name": {
+        "en": "Astana",
+        "ru": "Астана",
+        "kk": "Астана"
+      },
+      "country": {
+        "en": "Kazakhstan",
+        "ru": "Казахстан",
+        "kk": "Қазақстан"
+      },
+      "latitude": 51.1694,
+      "longitude": 71.4491,
+      "photos": [
+        {
+          "src": "/images/places/astana/1.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        },
+        {
+          "src": "/images/places/astana/2.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "budva",
+      "name": {
+        "en": "Budva",
+        "ru": "Будва",
+        "kk": "Будва"
+      },
+      "country": {
+        "en": "Montenegro",
+        "ru": "Черногория",
+        "kk": "Черногория"
+      },
+      "latitude": 42.2911,
+      "longitude": 18.8403,
+      "photos": [
+        {
+          "src": "/images/places/budva/1.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        },
+        {
+          "src": "/images/places/budva/2.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        },
+        {
+          "src": "/images/places/budva/3.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        },
+        {
+          "src": "/images/places/budva/4.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "bodrum",
+      "name": {
+        "en": "Bodrum",
+        "ru": "Бодрум",
+        "kk": "Бодрум"
+      },
+      "country": {
+        "en": "Türkiye",
+        "ru": "Турция",
+        "kk": "Түркия"
+      },
+      "latitude": 37.0344,
+      "longitude": 27.4305,
+      "photos": [
+        {
+          "src": "/images/places/bodrum/1.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        },
+        {
+          "src": "/images/places/bodrum/2.jpg",
+          "caption": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          },
+          "alt": {
+            "en": "",
+            "ru": "",
+            "kk": ""
+          }
+        }
+      ]
+    }
+  ],
+  "ui": {
+    "about": {
+      "en": "About",
+      "ru": "Обо мне",
+      "kk": "Мен туралы"
+    },
+    "education": {
+      "en": "Education",
+      "ru": "Образование",
+      "kk": "Білім"
+    },
+    "research": {
+      "en": "Research",
+      "ru": "Исследования",
+      "kk": "Зерттеулер"
+    },
+    "projects": {
+      "en": "Projects",
+      "ru": "Проекты",
+      "kk": "Жобалар"
+    },
+    "communities": {
+      "en": "Communities",
+      "ru": "Сообщества",
+      "kk": "Қауымдастықтар"
+    },
+    "places": {
+      "en": "Places",
+      "ru": "Места",
+      "kk": "Саяхаттар"
+    },
+    "news": {
+      "en": "News",
+      "ru": "Новости",
+      "kk": "Жаңалықтар"
+    },
+    "courses": {
+      "en": "Selected coursework",
+      "ru": "Избранные дисциплины",
+      "kk": "Таңдаулы пәндер"
+    },
+    "expected": {
+      "en": "Expected",
+      "ru": "Ожидается",
+      "kk": "Жоспарланған"
+    },
+    "email": {
+      "en": "Email",
+      "ru": "Почта",
+      "kk": "Электрондық пошта"
+    },
+    "privacy": {
+      "en": "Privacy",
+      "ru": "Конфиденциальность",
+      "kk": "Құпиялылық"
+    },
+    "close": {
+      "en": "Close",
+      "ru": "Закрыть",
+      "kk": "Жабу"
+    },
+    "next": {
+      "en": "Next",
+      "ru": "Следующее",
+      "kk": "Келесі"
+    },
+    "previous": {
+      "en": "Previous",
+      "ru": "Предыдущее",
+      "kk": "Алдыңғы"
+    },
+    "menu": {
+      "en": "Menu",
+      "ru": "Меню",
+      "kk": "Мәзір"
+    },
+    "language": {
+      "en": "Language",
+      "ru": "Язык",
+      "kk": "Тіл"
+    },
+    "github": {
+      "en": "View on GitHub",
+      "ru": "Открыть на GitHub",
+      "kk": "GitHub-та ашу"
+    },
+    "linkedin": {
+      "en": "Read on LinkedIn",
+      "ru": "Читать в LinkedIn",
+      "kk": "LinkedIn-де оқу"
+    },
+    "photoPending": {
+      "en": "Photo coming soon",
+      "ru": "Фото появится позже",
+      "kk": "Фотосурет кейін қосылады"
+    },
+    "selectCity": {
+      "en": "Select a city",
+      "ru": "Выберите город",
+      "kk": "Қаланы таңдаңыз"
+    },
+    "privacyText": {
+      "en": "This website does not collect personal information through forms or analytics. Your language preference is stored locally in your browser. External websites have their own privacy policies.",
+      "ru": "Сайт не собирает персональные данные через формы или аналитику. Выбранный язык сохраняется в браузере. Внешние сайты имеют собственные правила конфиденциальности.",
+      "kk": "Сайт формалар немесе аналитика арқылы жеке деректерді жинамайды. Таңдалған тіл браузерде сақталады. Сыртқы сайттардың өз құпиялылық саясаты бар."
+    }
+  }
+}

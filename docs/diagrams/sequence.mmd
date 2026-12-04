@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor Visitor
+    participant UI as Website UI
+    participant LC as Language context
+    participant Storage as Local storage
+    participant Data as Local content
+    Visitor->>UI: Open a main page
+    UI->>LC: Initialize language
+    LC->>Storage: Read saved language
+    Storage-->>LC: Saved language or none
+    LC->>Data: Select saved language or English
+    Data-->>UI: Localized content
+    UI-->>Visitor: Display current page
+    Visitor->>UI: Select another language
+    UI->>LC: Change language
+    LC->>Storage: Save preference if available
+    LC->>Data: Select translated content
+    Data-->>UI: Updated text and metadata
+    UI-->>Visitor: Display same route in selected language
