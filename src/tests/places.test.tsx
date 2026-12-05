@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
 
 function renderApp() {
@@ -11,6 +11,18 @@ function renderApp() {
 describe("Places map", () => {
   beforeEach(() => {
     window.localStorage.clear();
+  
+    vi.spyOn(globalThis, "fetch").mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        type: "FeatureCollection",
+        features: [],
+      }),
+    } as Response);
+  });
+  
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   it("keeps all ten cities in the accessible city list", () => {
@@ -48,7 +60,11 @@ describe("Places map", () => {
   it("shows the German cluster in the Europe view and opens Germany on select", async () => {
     const user = userEvent.setup();
     renderApp();
-    await user.click(screen.getAllByRole("button", { name: /European cities/i })[0]);
+    await user.click(
+      await screen.findByRole("button", {
+        name: /European cities/i,
+      }),
+    );
     const cluster = screen.getAllByRole("button", { name: /Cities in Germany/i })[0];
     expect(cluster).toBeInTheDocument();
     await user.click(cluster);
