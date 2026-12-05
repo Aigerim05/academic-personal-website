@@ -13,6 +13,27 @@ import { Gallery } from "../components/Gallery";
 
 const viewOrder: MapView[] = ["world", "europe", "germany"];
 
+// Permanent label placement per city and view. Cities not listed use the
+// default offset (right of the marker). Offsets move only the label; markers
+// stay at their true projected positions. Large offsets draw a leader line.
+interface LabelLayout {
+  dx: number;
+  dy: number;
+  anchor: "start" | "middle" | "end";
+}
+
+const defaultLabel: LabelLayout = { dx: 10, dy: 4, anchor: "start" };
+
+const labelLayout: Partial<Record<MapView, Record<string, LabelLayout>>> = {
+  germany: {
+    // Bonn sits ~6px right and ~14px below Cologne at this scale; move its
+    // label below the marker so the two never collide.
+    bonn: { dx: 0, dy: 22, anchor: "middle" },
+    dusseldorf: { dx: -10, dy: 4, anchor: "end" },
+    dresden: { dx: 10, dy: 4, anchor: "start" },
+  },
+};
+
 // World-view cluster: all European cities collapse into one labeled group marker.
 // Position is the centroid of the European city coordinates.
 const EUROPE_CLUSTER = {
@@ -138,6 +159,8 @@ export function PlacesPage() {
           {citiesInView.map((place) => {
             const point = projectCity(view, place);
             if (!point) return null;
+            const layout = labelLayout[view]?.[place.id] ?? defaultLabel;
+            const leader = Math.hypot(layout.dx, layout.dy) > 16;
             return (
               <Marker
                 key={place.id}
@@ -147,6 +170,8 @@ export function PlacesPage() {
                 active={selectedId === place.id}
                 onSelect={() => selectCity(place.id)}
                 label={t("openGallery")}
+                labelLayout={layout}
+                leader={leader}
               />
             );
           })}
@@ -207,6 +232,8 @@ function Marker({
   active,
   onSelect,
   label,
+  labelLayout,
+  leader,
 }: {
   x: number;
   y: number;
@@ -214,6 +241,8 @@ function Marker({
   active: boolean;
   onSelect: () => void;
   label: string;
+  labelLayout: LabelLayout;
+  leader: boolean;
 }) {
   return (
     <g
@@ -227,6 +256,16 @@ function Marker({
         if (e.key === "Enter" || e.key === " ") onSelect();
       }}
     >
+      {leader && (
+        <line
+          x1={layoutLineX1(labelLayout)}
+          y1={layoutLineY1(labelLayout)}
+          x2={labelLayout.dx * 0.55}
+          y2={labelLayout.dy * 0.55}
+          stroke="#A34E2C"
+          strokeWidth="0.9"
+        />
+      )}
       <circle
         r={active ? 8 : 6}
         fill={active ? "#CB6940" : "#405779"}
@@ -234,9 +273,29 @@ function Marker({
         strokeWidth="2"
         className="transition-all"
       />
+      <text
+        x={labelLayout.dx}
+        y={labelLayout.dy}
+        textAnchor={labelLayout.anchor}
+        dominantBaseline="middle"
+        fontSize="12"
+        fontWeight={active ? 600 : 400}
+        className="pointer-events-none select-none fill-charcoal"
+        style={{ paintOrder: "stroke", stroke: "#FAF8F3", strokeWidth: 3, strokeLinejoin: "round" }}
+      >
+        {name}
+      </text>
       <title>{name}</title>
     </g>
   );
+}
+
+function layoutLineX1(layout: LabelLayout) {
+  return layout.dx * 0.2;
+}
+
+function layoutLineY1(layout: LabelLayout) {
+  return layout.dy * 0.2;
 }
 
 function ClusterMarker({
