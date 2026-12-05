@@ -78,7 +78,7 @@ function Header() {
         <div className="flex items-center justify-between gap-3 py-4">
           <Link
             to="/"
-            className="shrink-0 text-base lg:text-lg font-semibold text-charcoal whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-persimmon rounded"
+            className="min-w-0 lg:shrink-0 text-sm sm:text-base lg:text-lg font-semibold text-charcoal whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-persimmon rounded"
           >
             {site.profile.name.en}
           </Link>
