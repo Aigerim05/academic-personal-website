@@ -6,6 +6,11 @@ import { LanguageProvider } from "../i18n/LanguageContext";
 import { AboutPage } from "../pages/AboutPage";
 import { site } from "../content/site";
 
+beforeEach(() => {
+  document.head.innerHTML =
+    '<meta name="description" content="">';
+});
+
 function renderApp() {
   window.history.replaceState(null, "", "#/");
   return render(<App />);
