@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import { RichText } from "../components/RichText";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import App from "../App";
