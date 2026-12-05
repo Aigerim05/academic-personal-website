@@ -2,3 +2,6 @@
 > aigerim-darmesh-website@1.0.0 test
 > vitest run
 
+
+ RUN  v2.1.9 /home/project
+
