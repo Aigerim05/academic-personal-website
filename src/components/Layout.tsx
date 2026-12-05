@@ -13,7 +13,7 @@ export const navItems = [
   { path: "/places", key: "places" },
 ];
 
-function LanguageSwitcher() {
+function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
   const { locale, setLocale, t } = useLanguage();
   return (
     <div
@@ -28,13 +28,13 @@ function LanguageSwitcher() {
             type="button"
             onClick={() => setLocale(code)}
             aria-pressed={locale === code}
-            className={`px-2 py-1 rounded transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-persimmon ${
+            className={`${compact ? "px-1" : "px-2"} py-1 rounded transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-persimmon ${
               locale === code
                 ? "font-semibold text-persimmon"
                 : "text-cobalt hover:text-persimmon"
             }`}
           >
-            {localeNames[code]}
+            {compact ? (code === "kk" ? "KZ" : code.toUpperCase()) : localeNames[code]}
           </button>
         </span>
       ))}
