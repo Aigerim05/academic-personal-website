@@ -26,13 +26,13 @@ describe("Places map", () => {
   it("offers three map views and switches between them", async () => {
     const user = userEvent.setup();
     renderApp();
-    const tablist = screen.getByRole("tablist", { name: /map view/i });
-    expect(within(tablist).getByRole("tab", { name: "World" })).toBeInTheDocument();
-    expect(within(tablist).getByRole("tab", { name: "Europe" })).toBeInTheDocument();
-    expect(within(tablist).getByRole("tab", { name: "Germany" })).toBeInTheDocument();
+    const viewGroup = screen.getByRole("group", { name: /map view/i });
+    expect(within(viewGroup).getByRole("button", { name: "World" })).toBeInTheDocument();
+    expect(within(viewGroup).getByRole("button", { name: "Europe" })).toBeInTheDocument();
+    expect(within(viewGroup).getByRole("button", { name: "Germany" })).toBeInTheDocument();
 
-    await user.click(within(tablist).getByRole("tab", { name: "Germany" }));
-    expect(within(tablist).getByRole("tab", { name: "Germany" })).toHaveAttribute("aria-selected", "true");
+    await user.click(within(viewGroup).getByRole("button", { name: "Germany" }));
+    expect(within(viewGroup).getByRole("button", { name: "Germany" })).toHaveAttribute("aria-pressed", "true");
   });
 
   it("shows the European cluster in the World view and opens Europe on select", async () => {
@@ -41,8 +41,8 @@ describe("Places map", () => {
     const cluster = screen.getAllByRole("button", { name: /European cities/i })[0];
     expect(cluster).toBeInTheDocument();
     await user.click(cluster);
-    const tablist = screen.getByRole("tablist", { name: /map view/i });
-    expect(within(tablist).getByRole("tab", { name: "Europe" })).toHaveAttribute("aria-selected", "true");
+    const viewGroup = screen.getByRole("group", { name: /map view/i });
+    expect(within(viewGroup).getByRole("button", { name: "Europe" })).toHaveAttribute("aria-pressed", "true");
   });
 
   it("shows the German cluster in the Europe view and opens Germany on select", async () => {
@@ -52,8 +52,8 @@ describe("Places map", () => {
     const cluster = screen.getAllByRole("button", { name: /Cities in Germany/i })[0];
     expect(cluster).toBeInTheDocument();
     await user.click(cluster);
-    const tablist = screen.getByRole("tablist", { name: /map view/i });
-    expect(within(tablist).getByRole("tab", { name: "Germany" })).toHaveAttribute("aria-selected", "true");
+    const viewGroup = screen.getByRole("group", { name: /map view/i });
+    expect(within(viewGroup).getByRole("button", { name: "Germany" })).toHaveAttribute("aria-pressed", "true");
     const markers = screen.getAllByRole("button", { name: /Open photo gallery/i });
     // Five German cities must be individually selectable in the Germany view.
     const germanMarkers = markers.filter((m) =>
@@ -67,20 +67,20 @@ describe("Places map", () => {
     renderApp();
     const list = screen.getByRole("region", { name: /select a city/i });
     await user.click(within(list).getByRole("button", { name: /Prague, Czechia/i }));
-    const dialog = screen.getAllByRole("dialog", { name: /Prague, Czechia — photo gallery/i })[0];
-    expect(dialog).toBeInTheDocument();
-    expect(within(dialog).getAllByRole("button", { name: /next/i })[0]).toBeInTheDocument();
-    await user.click(within(dialog).getAllByRole("button", { name: /close/i })[0]);
-    expect(screen.queryByRole("dialog", { name: /Prague, Czechia — photo gallery/i })).toBeNull();
+    const gallery = screen.getAllByRole("region", { name: /Prague, Czechia — photo gallery/i })[0];
+    expect(gallery).toBeInTheDocument();
+    expect(within(gallery).getAllByRole("button", { name: /next/i })[0]).toBeInTheDocument();
+    await user.click(within(gallery).getAllByRole("button", { name: /close/i })[0]);
+    expect(screen.queryByRole("region", { name: /Prague, Czechia — photo gallery/i })).toBeNull();
   });
 
   it("translates map view labels into Russian", async () => {
     const user = userEvent.setup();
     renderApp();
     await user.click(screen.getAllByRole("button", { name: "Русский" })[0]);
-    const tablist = screen.getByRole("tablist", { name: /Вид карты/i });
-    expect(within(tablist).getByRole("tab", { name: "Мир" })).toBeInTheDocument();
-    expect(within(tablist).getByRole("tab", { name: "Европа" })).toBeInTheDocument();
-    expect(within(tablist).getByRole("tab", { name: "Германия" })).toBeInTheDocument();
+    const viewGroup = screen.getByRole("group", { name: /Вид карты/i });
+    expect(within(viewGroup).getByRole("button", { name: "Мир" })).toBeInTheDocument();
+    expect(within(viewGroup).getByRole("button", { name: "Европа" })).toBeInTheDocument();
+    expect(within(viewGroup).getByRole("button", { name: "Германия" })).toBeInTheDocument();
   });
 });
