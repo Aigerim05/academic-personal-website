@@ -72,22 +72,19 @@ describe("About page content", () => {
     expect(sorted[sorted.length - 1]).toBe("2013–2021");
   });
 
-  it("renders a null organization link as plain text", () => {
-    // Tañdauym has no verified URL (null): the description must not linkify it.
+  it("renders a missing organization link as plain text", () => {
     render(
       <LanguageProvider>
-        <AboutPage />
+        <div>
+          <RichText text="[Test Organization](unknownOrganization)" />
+        </div>
       </LanguageProvider>,
     );
-    const nullKeys = Object.entries(site.organizationLinks).filter(
-      ([, url]) => url === null,
-    );
-    expect(nullKeys.length).toBeGreaterThan(0);
-    // Any [label](key) reference to a null key would render plain text; the
-    // About page renders without anchors pointing to unverified URLs.
-    const anchors = screen.getAllByRole("link");
-    for (const anchor of anchors) {
-      expect(anchor.getAttribute("href")).not.toBe("");
-    }
+  
+    expect(screen.getByText("Test Organization")).toBeInTheDocument();
+  
+    expect(
+      screen.queryByRole("link", { name: "Test Organization" })
+    ).not.toBeInTheDocument();
   });
 });
