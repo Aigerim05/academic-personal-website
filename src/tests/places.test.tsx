@@ -50,7 +50,9 @@ describe("Places map", () => {
   it("shows the European cluster in the World view and opens Europe on select", async () => {
     const user = userEvent.setup();
     renderApp();
-    const cluster = screen.getAllByRole("button", { name: /European cities/i })[0];
+    const cluster = await screen.findByRole("button", {
+      name: /European cities/i,
+    });
     expect(cluster).toBeInTheDocument();
     await user.click(cluster);
     const viewGroup = screen.getByRole("group", { name: /map view/i });
