@@ -92,8 +92,8 @@ function Header() {
               <LanguageSwitcher />
             </div>
           </nav>
-          <div className="lg:hidden flex items-center gap-2">
-            <LanguageSwitcher />
+          <div className="lg:hidden flex shrink-0 items-center gap-1">
+              <LanguageSwitcher compact />
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
