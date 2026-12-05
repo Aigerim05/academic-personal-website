@@ -27,7 +27,7 @@ function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
           <button
             type="button"
             onClick={() => setLocale(code)}
-            aria-pressed={locale === code}
+            aria-pressed={locale === code} aria-label={localeNames[code]}
             className={`${compact ? "px-1" : "px-2"} py-1 rounded transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-persimmon ${
               locale === code
                 ? "font-semibold text-persimmon"
