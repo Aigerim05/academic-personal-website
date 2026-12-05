@@ -1,3 +1,48 @@
+/* Self-hosted fonts (SIL OFL 1.1); license files in public/fonts/. */
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/poppins-300.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/poppins-400.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/poppins-600.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/montserrat-300.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/montserrat-400.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/montserrat-600.ttf") format("truetype");
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -6,7 +51,14 @@ body {
   font-family: "Poppins", "Montserrat", ui-sans-serif, system-ui, sans-serif;
 }
 
-html[lang="ru"] body,
-html[lang="kk"] body {
-  font-family: "Montserrat", "Poppins", ui-sans-serif, system-ui, sans-serif;
+/* Keyboard focus indicator for interactive SVG map markers (F-05).
+   SVG elements ignore Tailwind's outline utilities reliably, so style the
+   marker circle directly when the group receives keyboard focus. */
+.marker-focus:focus {
+  outline: none;
+}
+
+.marker-focus:focus circle {
+  stroke: #a34e2c;
+  stroke-width: 3;
 }

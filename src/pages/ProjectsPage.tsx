@@ -18,6 +18,7 @@ export function ProjectsPage() {
               <img
                 src={project.image}
                 alt={resolve(project.title)}
+                loading="lazy"
                 className="h-48 w-full object-contain bg-white p-3"
               />
               <div className="flex flex-1 flex-col gap-3 p-5">

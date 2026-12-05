@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import type { PlacePhoto } from "../types";
 import { useLanguage } from "../i18n/LanguageContext";
 
@@ -12,6 +12,20 @@ interface GalleryProps {
 
 export function Gallery({ city, photos, index, onIndexChange, onClose }: GalleryProps) {
   const { locale, t } = useLanguage();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const previousMarkerRef = useRef<Element | null>(null);
+
+  // Move focus to the gallery heading when it opens; restore it to the
+  // triggering control on close.
+  useEffect(() => {
+    previousMarkerRef.current = document.activeElement;
+    headingRef.current?.focus();
+    return () => {
+      if (previousMarkerRef.current instanceof HTMLElement) {
+        previousMarkerRef.current.focus();
+      }
+    };
+  }, []);
 
   const previous = useCallback(() => {
     onIndexChange((index - 1 + photos.length) % photos.length);
@@ -33,17 +47,16 @@ export function Gallery({ city, photos, index, onIndexChange, onClose }: Gallery
 
   if (photos.length === 0) {
     return (
-      <div
-        role="dialog"
+      <section
         aria-label={`${city} — ${t("photoPending")}`}
         className="rounded-lg border border-parchment bg-white/60 p-6"
       >
         <div className="flex items-center justify-between gap-4">
-          <h3 className="text-lg font-semibold text-cobalt">{city}</h3>
+          <h3 ref={headingRef} tabIndex={-1} className="text-lg font-semibold text-cobalt focus-visible:outline focus-visible:outline-2 focus-visible:outline-persimmon rounded">{city}</h3>
           <CloseButton onClose={onClose} label={t("close")} />
         </div>
         <p className="mt-4 text-sm text-charcoal/70">{t("photoPending")}</p>
-      </div>
+      </section>
     );
   }
 
@@ -52,19 +65,19 @@ export function Gallery({ city, photos, index, onIndexChange, onClose }: Gallery
   const alt = photo.alt[locale].trim() || `${city} — ${index + 1}/${photos.length}`;
 
   return (
-    <div
-      role="dialog"
+    <section
       aria-label={`${city} — photo gallery`}
       className="rounded-lg border border-parchment bg-white/60 p-4"
     >
       <div className="flex items-center justify-between gap-4">
-        <h3 className="text-lg font-semibold text-cobalt">{city}</h3>
+        <h3 ref={headingRef} tabIndex={-1} className="text-lg font-semibold text-cobalt focus-visible:outline focus-visible:outline-2 focus-visible:outline-persimmon rounded">{city}</h3>
         <CloseButton onClose={onClose} label={t("close")} />
       </div>
       <div className="relative mt-3">
         <img
           src={photo.src}
           alt={alt}
+          loading="lazy"
           className="mx-auto max-h-[70vh] w-auto max-w-full rounded object-contain bg-parchment/30"
         />
         {photos.length > 1 && (
@@ -95,7 +108,7 @@ export function Gallery({ city, photos, index, onIndexChange, onClose }: Gallery
       <p className="mt-2 text-center text-sm text-charcoal/80">
         {caption || `${index + 1} / ${photos.length}`}
       </p>
-    </div>
+    </section>
   );
 }
 

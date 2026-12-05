@@ -40,6 +40,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         : locale === "ru"
           ? "Айгерим Дармеш"
           : "Айгерім Дармеш";
+    const descriptions: Record<Locale, string> = {
+      en: "Personal academic website of Aigerim Darmesh: education, research, projects, communities and travel.",
+      ru: "Личный академический сайт Айгерим Дармеш: образование, исследования, проекты, сообщества и путешествия.",
+      kk: "Айгерім Дармештің жеке академиялық сайты: білім, зерттеулер, жобалар, қауымдастықтар және саяхаттар.",
+    };
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", descriptions[locale]);
   }, [locale]);
 
   const setLocale = useCallback((next: Locale) => {

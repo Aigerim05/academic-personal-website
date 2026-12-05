@@ -45,7 +45,7 @@ const EUROPE_CLUSTER = {
 
 export function PlacesPage() {
   const { locale, t, resolve } = useLanguage();
-  const features = useLandFeatures();
+  const { features, failed } = useLandFeatures();
   const [view, setView] = useState<MapView>("world");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [photoIndex, setPhotoIndex] = useState(0);
@@ -102,16 +102,15 @@ export function PlacesPage() {
       </div>
 
       <div
-        role="tablist"
+        role="group"
         aria-label={t("mapViewLabel")}
         className="inline-flex gap-1 rounded-lg border border-parchment bg-white/60 p-1"
       >
         {viewOrder.map((v) => (
           <button
             key={v}
-            role="tab"
             type="button"
-            aria-selected={view === v}
+            aria-pressed={view === v}
             onClick={() => setView(v)}
             className={viewButtonClass(view === v)}
           >
@@ -121,12 +120,19 @@ export function PlacesPage() {
       </div>
 
       <div className="rounded-lg border border-parchment bg-white/60 p-3">
-        <svg
-          viewBox={`0 0 ${width} ${height}`}
-          className="h-auto w-full"
-          role="img"
-          aria-label={t("selectCity")}
-        >
+        {features === null && (
+          <p className="p-4 text-sm text-charcoal/80">{t("mapLoading")}</p>
+        )}
+        {features === null && failed && (
+          <p role="status" className="p-4 text-sm text-persimmon">{t("mapError")}</p>
+        )}
+        {features !== null && (
+          <svg
+            viewBox={`0 0 ${width} ${height}`}
+            className="h-auto w-full"
+            role="group"
+            aria-label={t("selectCity")}
+          >
           <rect width={width} height={height} fill="#DCE6EE" rx="6" />
           {landPaths.map(({ key, d }) =>
             d ? (
@@ -175,7 +181,8 @@ export function PlacesPage() {
               />
             );
           })}
-        </svg>
+          </svg>
+        )}
       </div>
 
       <section aria-label={t("selectCity")}>
@@ -247,7 +254,7 @@ function Marker({
   return (
     <g
       transform={`translate(${x}, ${y})`}
-      className="cursor-pointer"
+      className="cursor-pointer marker-focus"
       onClick={onSelect}
       tabIndex={0}
       role="button"
@@ -316,7 +323,7 @@ function ClusterMarker({
   return (
     <g
       transform={`translate(${x}, ${y})`}
-      className="cursor-pointer"
+      className="cursor-pointer marker-focus"
       onClick={onSelect}
       tabIndex={0}
       role="button"

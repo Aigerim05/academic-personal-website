@@ -5,9 +5,16 @@ export interface LandFeature {
   geometry: GeoJSON.Geometry;
 }
 
-/** Loads the Natural Earth land GeoJSON from the public directory. */
-export function useLandFeatures(): LandFeature[] | null {
+export interface LandData {
+  features: LandFeature[] | null;
+  failed: boolean;
+}
+
+/** Loads the Natural Earth land GeoJSON from the public directory.
+ *  `features` is null while loading; `failed` is true if the fetch errors out. */
+export function useLandFeatures(): LandData {
   const [features, setFeatures] = useState<LandFeature[] | null>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -17,17 +24,20 @@ export function useLandFeatures(): LandFeature[] | null {
         return response.json();
       })
       .then((data) => {
-        if (!cancelled && data && Array.isArray(data.features)) {
+        if (cancelled) return;
+        if (data && Array.isArray(data.features)) {
           setFeatures(data.features);
+        } else {
+          setFailed(true);
         }
       })
       .catch(() => {
-        if (!cancelled) setFeatures(null);
+        if (!cancelled) setFailed(true);
       });
     return () => {
       cancelled = true;
     };
   }, []);
 
-  return features;
+  return { features, failed };
 }

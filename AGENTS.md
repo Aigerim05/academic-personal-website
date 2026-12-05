@@ -7,7 +7,7 @@ Build Aigerim Darmesh's original academic personal website from the supplied spe
 Six pages: About, Education, Research, Projects, Communities, Places. English by default, Russian and Kazakh supported. No authentication, backend, database, dark mode, CV download, paid APIs, decorative animation or platform hosting.
 
 ## Stack and conventions
-React, TypeScript, Vite, Tailwind CSS, HashRouter and Vitest. Use semantic HTML, reusable components and simple code. Keep content in src/content and assets in public/images. Use localStorage only for language preference, with graceful fallback. Use kk as the Kazakh locale. Keep dependencies minimal. Do not add secrets or external tracking. Do not overwrite supplied content or documentation. No automatic publication.
+React, TypeScript, Vite, Tailwind CSS, HashRouter and Vitest. The Places map uses d3-geo (approved dependency) to render the supplied Natural Earth GeoJSON into three regional views (World, Europe, Germany). Use semantic HTML, reusable components and simple code. Keep content in src/content and assets in public/images. Use localStorage only for language preference, with graceful fallback. Use kk as the Kazakh locale. Fonts (Poppins, Montserrat) are self-hosted in public/fonts under the SIL OFL 1.1 license files kept alongside. Keep dependencies minimal. Do not add secrets or external tracking. Do not overwrite supplied content or documentation. No automatic publication.
 
 ## Commands
 npm install

@@ -19,6 +19,7 @@ export function CommunitiesPage() {
                 <img
                   src={community.logo}
                   alt={community.name}
+                  loading="lazy"
                   className="max-h-full max-w-full object-contain"
                 />
               </div>
