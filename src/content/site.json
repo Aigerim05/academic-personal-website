@@ -3,7 +3,7 @@
     "name": {
       "en": "Aigerim Darmesh",
       "ru": "Айгерим Дармеш",
-      "kk": "Айгерім Дармеш"
+      "kk": "Айгерим Дармеш"
     },
     "title": {
       "en": "Senior Information Systems Student & Researcher",
@@ -28,17 +28,17 @@
   },
   "about": {
     "en": [
-      "I am a fourth-year undergraduate student studying Information Systems at [Kazakh-British Technical University](kbtu) (KBTU). Before university, I attended [Lyceum No. 134](lyceum134) and Lyceum No. 90 in Almaty, Kazakhstan, both of which specialize in physics and mathematics.",
+      "I am a fourth-year undergraduate student studying Information Systems at [Kazakh-British Technical University](kbtu) (KBTU). Before university, I attended [Lyceum No. 134](lyceum134) and [Lyceum No. 90](lyceum90) in Almaty, Kazakhstan, both of which specialize in physics and mathematics.",
       "My research interests lie at the intersection of natural language processing (NLP), human-centered AI, and responsible computing. I am particularly interested in multilingual language models, low-resource languages, and the broader social implications of AI systems. During my undergraduate studies, I have studied machine learning, deep learning, data mining, statistics, and algorithms.",
       "In the future, I aim to develop my expertise in data science while continuing to pursue research, particularly in NLP. I am interested in developing AI systems that are more accessible, reliable, and responsive to the needs of diverse communities."
     ],
     "ru": [
-      "Я студентка четвёртого курса образовательной программы «Информационные системы» в [Казахстанско-Британском техническом университете](kbtu) (КБТУ). До поступления в университет я училась в [лицее № 134](lyceum134) и лицее № 90 города Алматы с физико-математическим уклоном.",
+      "Я студентка четвёртого курса образовательной программы «Информационные системы» в [Казахстанско-Британском техническом университете](kbtu) (КБТУ). До поступления в университет я училась в [лицее № 134](lyceum134) и [лицее № 90](lyceum90) города Алматы с физико-математическим уклоном.",
       "Мои научные интересы находятся на пересечении обработки естественного языка (NLP), человекоцентричного искусственного интеллекта и ответственного применения вычислительных технологий. Меня особенно интересуют многоязычные языковые модели, языки с ограниченными цифровыми ресурсами и влияние искусственного интеллекта на общество. В университете я изучала машинное обучение, глубокое обучение, интеллектуальный анализ данных, статистику и алгоритмы.",
       "В будущем я планирую развиваться как специалист в области науки о данных и продолжать заниматься исследованиями, особенно в сфере NLP. Мне интересно создавать доступные и надёжные системы искусственного интеллекта, учитывающие потребности различных сообществ."
     ],
     "kk": [
-      "Мен [Қазақстан-Британ техникалық университетінде](kbtu) (ҚБТУ) «Ақпараттық жүйелер» білім беру бағдарламасы бойынша төртінші курста оқимын. Университетке түскенге дейін Алматы қаласындағы физика-математика бағытындағы [№ 134 лицейде](lyceum134) және № 90 лицейде білім алдым.",
+      "Мен [Қазақстан-Британ техникалық университетінде](kbtu) (ҚБТУ) «Ақпараттық жүйелер» білім беру бағдарламасы бойынша төртінші курста оқимын. Университетке түскенге дейін Алматы қаласындағы физика-математика бағытындағы [№ 134 лицейде](lyceum134) және [№ 90 лицейде](lyceum90) білім алдым.",
       "Менің ғылыми қызығушылықтарым табиғи тілді өңдеу (NLP), адамға бағдарланған жасанды интеллект және есептеу технологияларын жауапкершілікпен қолдану бағыттарын қамтиды. Мені көптілді тілдік модельдер, цифрлық ресурстары шектеулі тілдер және жасанды интеллекттің қоғамға әсері қызықтырады. Университетте машиналық оқыту, терең оқыту, деректерді интеллектуалды талдау, статистика және алгоритмдер пәндерін оқыдым.",
       "Болашақта деректер ғылымы саласында маман ретінде дамып, ғылыми зерттеулерімді, әсіресе NLP бағытында, жалғастыруды жоспарлап отырмын. Әртүрлі қауымдастықтардың қажеттіліктерін ескеретін, қолжетімді әрі сенімді жасанды интеллект жүйелерін әзірлеуге қызығамын."
     ]
