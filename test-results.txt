@@ -1,0 +1,4 @@
+
+> aigerim-darmesh-website@1.0.0 test
+> vitest run
+
